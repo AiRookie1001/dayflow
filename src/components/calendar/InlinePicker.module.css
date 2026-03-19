@@ -1,0 +1,123 @@
+.root {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: max-height 0.32s cubic-bezier(0.4,0,0.2,1),
+              opacity 0.22s ease,
+              background 0.3s,
+              border-color 0.3s;
+}
+
+.open { max-height: 320px; opacity: 1; }
+
+.monthRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 8px;
+}
+
+.monthLabel {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.monthArrow {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.monthArrow svg { width: 12px; height: 12px; stroke: var(--subtext); }
+.monthArrow:hover { border-color: var(--amber); }
+.monthArrow:hover svg { stroke: var(--amber); }
+
+.dowRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 0 12px 4px;
+}
+
+.dowCell {
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--subtext2);
+  padding: 2px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 0 12px 10px;
+  gap: 2px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cell:hover { background: var(--card); }
+
+.otherMonth { opacity: 0.3; }
+
+.todayCell { background: var(--amber-soft); }
+
+.selected { background: var(--amber) !important; }
+
+.cellNum {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1;
+}
+
+.todayCell .cellNum  { color: var(--amber); font-weight: 800; }
+.selected  .cellNum  { color: #0d0d0b; font-weight: 800; }
+[data-theme='light'] .selected .cellNum { color: #fff; }
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.todayChip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.2s;
+}
+
+.todayChip:hover { background: var(--amber-dim); }
+
+.hint { font-size: 10px; color: var(--subtext2); }

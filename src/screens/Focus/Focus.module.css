@@ -1,0 +1,367 @@
+/* ============================================================
+   DayFlow — Focus Screen Styles
+   ============================================================ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── FIXED TOP ── */
+.fixedTop {
+  flex-shrink: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.greeting {
+  padding: 18px 20px 10px;
+}
+.greetTitle {
+  font-family: var(--font-display);
+  font-size: 21px; font-weight: 700;
+  color: var(--text); line-height: 1.2;
+}
+.greetTitle em { color: var(--amber); font-style: normal; }
+.greetSub { font-size: 11px; color: var(--subtext); margin-top: 3px; }
+
+/* Ring + stats */
+.ringRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.ringWrap {
+  position: relative;
+  width: 68px; height: 68px;
+  flex-shrink: 0;
+}
+.ringSvg {
+  width: 68px; height: 68px;
+  transform: rotate(-90deg);
+}
+.ringTrack {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 8;
+  transition: stroke 0.3s;
+}
+.ringFill {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s ease;
+}
+.ringCenter {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.ringPct {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 700;
+  color: var(--amber); line-height: 1;
+}
+.ringLbl {
+  font-size: 8px; color: var(--subtext);
+  text-transform: uppercase; letter-spacing: 0.4px; font-weight: 500;
+}
+
+.statsGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.statCell {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 7px 10px;
+  transition: background 0.3s;
+}
+.statVal {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 700;
+  color: var(--text); line-height: 1;
+}
+.statLbl {
+  font-size: 8px; color: var(--subtext);
+  text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px;
+}
+
+/* Category bar */
+.catSection { padding: 10px 20px 12px; }
+.catBar {
+  height: 7px; border-radius: 99px;
+  overflow: hidden; display: flex; gap: 1px;
+  margin-bottom: 7px;
+}
+.catSeg { height: 100%; transition: width 0.5s ease; }
+.catLegend { display: flex; flex-wrap: wrap; gap: 6px; }
+.catItem {
+  display: flex; align-items: center; gap: 3px;
+  font-size: 9px; color: var(--subtext);
+}
+.catDot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── SCROLLABLE ZONE ── */
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll::-webkit-scrollbar { display: none; }
+
+/* Section divider */
+.sectionDiv {
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px 20px 10px;
+}
+.divLine { flex: 1; height: 1px; background: var(--border); }
+.divLabel {
+  font-size: 9px; font-weight: 700; color: var(--subtext);
+  text-transform: uppercase; letter-spacing: 0.7px; flex-shrink: 0;
+}
+
+/* ── NOW CARD ── */
+.nowCard {
+  margin: 0 20px;
+  background: var(--card);
+  border: 1px solid var(--amber);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: background 0.3s;
+  animation: fadeUp 0.3s ease both;
+}
+.nowCardTop {
+  background: var(--amber-dim);
+  padding: 7px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.3s;
+}
+.nowLive {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 9px; font-weight: 800;
+  color: var(--amber); text-transform: uppercase; letter-spacing: 0.7px;
+}
+.nowDot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--amber);
+  animation: livePulse 1.5s infinite;
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+.nowCountdown { font-size: 10px; font-weight: 700; color: var(--amber); }
+
+.nowCardBody { padding: 12px 14px; }
+.nowCat {
+  font-size: 8px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  display: flex; align-items: center; gap: 4px; margin-bottom: 4px;
+}
+.nowCatDot { width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0; }
+.nowName {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 700;
+  color: var(--text); margin-bottom: 2px;
+}
+.nowTime { font-size: 10px; color: var(--subtext); }
+
+.nowProg { margin-top: 10px; }
+.nowProgBar { height: 3px; background: var(--muted); border-radius: 99px; overflow: hidden; }
+.nowProgFill {
+  height: 100%; background: var(--amber);
+  border-radius: 99px; transition: width 0.4s ease;
+}
+.nowProgLabel {
+  display: flex; justify-content: space-between; margin-top: 4px;
+}
+.nowProgLabel span { font-size: 9px; color: var(--subtext); }
+.nowProgLabel strong { font-size: 9px; font-weight: 700; color: var(--amber); }
+
+.nowActiveSub {
+  margin-top: 9px; padding: 7px 10px;
+  background: var(--surface);
+  border-radius: 8px;
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--amber-soft);
+  transition: background 0.3s;
+}
+.nowSubArrow { font-size: 11px; font-weight: 800; color: var(--amber); flex-shrink: 0; }
+.nowSubName { font-size: 11px; font-weight: 600; color: var(--text); flex: 1; }
+.nowSubTime { font-size: 9px; color: var(--subtext); flex-shrink: 0; }
+
+.nowNoSub {
+  margin-top: 8px; font-size: 11px;
+  color: var(--subtext2); font-style: italic;
+  text-align: center;
+}
+
+/* ── NEXT UP CARD (between state) ── */
+.nextCard {
+  margin: 0 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  display: flex; align-items: stretch; gap: 0;
+  overflow: hidden;
+  animation: fadeUp 0.3s ease both;
+  transition: background 0.3s, border-color 0.3s;
+}
+.nextColorBar { width: 4px; flex-shrink: 0; }
+.nextBody { flex: 1; padding: 12px 14px; }
+.nextCat {
+  font-size: 8px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.nextName {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 700; color: var(--text);
+  margin-bottom: 2px;
+}
+.nextTime { font-size: 10px; color: var(--subtext); }
+.nextUrgent {
+  padding: 0 14px;
+  display: flex; align-items: center;
+  font-size: 10px; font-weight: 700;
+  color: var(--amber); flex-shrink: 0;
+}
+
+/* ── UPCOMING LIST ── */
+.upcomingList { padding: 0 20px; }
+.upItem {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: opacity 0.15s;
+}
+.upItem:last-child { border-bottom: none; }
+.upItem:active { opacity: 0.7; }
+.upBar { width: 3px; height: 36px; border-radius: 99px; flex-shrink: 0; }
+.upBody { flex: 1; min-width: 0; }
+.upName {
+  font-size: 12px; font-weight: 600; color: var(--text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.upMeta { font-size: 10px; color: var(--subtext); margin-top: 2px; }
+.upIn {
+  font-size: 10px; font-weight: 700;
+  color: var(--subtext2); flex-shrink: 0;
+  text-align: right;
+}
+.upInSoon {
+  color: var(--amber);
+  background: var(--amber-dim);
+  padding: 2px 7px; border-radius: 99px; font-size: 9px;
+}
+
+/* ── DONE LIST ── */
+.doneList { padding: 0 20px; }
+.doneItem {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  opacity: 0.4;
+}
+.doneItem:last-child { border-bottom: none; }
+.doneCheck {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--green); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: #0d0d0b; font-weight: 800;
+}
+[data-theme='light'] .doneCheck { color: #fff; }
+.doneBody { flex: 1; min-width: 0; }
+.doneName {
+  font-size: 12px; color: var(--subtext);
+  text-decoration: line-through;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.doneMeta { font-size: 10px; color: var(--subtext2); margin-top: 1px; }
+
+/* ── EMPTY STATE ── */
+.emptyState {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 30px; text-align: center; gap: 10px;
+}
+.emptyIcon { font-size: 44px; }
+.emptyTitle {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700; color: var(--text);
+}
+.emptyDesc { font-size: 13px; color: var(--subtext); line-height: 1.6; max-width: 220px; }
+.emptyBtn {
+  margin-top: 12px; padding: 12px 24px;
+  background: var(--amber); border: none; border-radius: var(--r);
+  font-size: 14px; font-weight: 700; color: #0d0d0b;
+  cursor: pointer; font-family: var(--font-body);
+}
+[data-theme='light'] .emptyBtn { color: #fff; }
+
+/* ── COMPLETE STATE ── */
+.completeState {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 30px; text-align: center; gap: 12px;
+}
+.completeRing { transform: scale(1.4); margin-bottom: 16px; }
+.completeTrophy { font-size: 40px; }
+.completeTitle {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 700; color: var(--text);
+}
+.completeDesc { font-size: 13px; color: var(--subtext); line-height: 1.6; }
+.completeBtn {
+  margin-top: 12px; padding: 12px 24px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--r); font-size: 14px; font-weight: 600;
+  color: var(--subtext); cursor: pointer; font-family: var(--font-body);
+  transition: border-color 0.2s, color 0.2s;
+}
+.completeBtn:hover { border-color: var(--amber); color: var(--amber); }
+
+/* ── MISSED SECTION ── */
+.missedItem {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 20px; border-bottom: 1px solid var(--border);
+  cursor: pointer; opacity: 0.7; transition: opacity 0.15s;
+}
+.missedItem:last-child { border-bottom: none; }
+.missedItem:active { opacity: 0.5; }
+
+.missedDot {
+  width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid var(--red);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.missedName {
+  font-size: 12px; color: var(--subtext);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* Missed label on next card */
+.nextMissed {
+  padding: 0 14px;
+  display: flex; align-items: center;
+  font-size: 10px; font-weight: 700;
+  color: var(--red); flex-shrink: 0;
+  background: var(--red-dim);
+  margin: 8px 14px 8px 0;
+  padding: 3px 8px; border-radius: 99px;
+}

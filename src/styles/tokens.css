@@ -1,0 +1,131 @@
+/* ============================================================
+   DayFlow Design Tokens
+   FELIX — owns this file. All color/spacing/type decisions live here.
+   Usage: import '@styles/tokens.css' in main.tsx
+   ============================================================ */
+
+/* ── DARK THEME (default) ── */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg:          #0D0D0B;
+  --surface:     #161614;
+  --card:        #1E1E1B;
+  --card-hover:  #242420;
+  --border:      #2A2A26;
+  --muted:       #3A3A35;
+
+  /* Text */
+  --text:        #F0EDE6;
+  --subtext:     #8A8880;
+  --subtext2:    #5A5A55;
+
+  /* Brand */
+  --amber:       #F5A623;
+  --amber-dim:   #3D2A0A;
+  --amber-soft:  rgba(245, 166, 35, 0.12);
+  --amber-glow:  rgba(245, 166, 35, 0.25);
+
+  /* Semantic */
+  --green:       #4ADE80;
+  --green-dim:   #0F2A1A;
+  --red:         #F87171;
+  --red-dim:     #2A0F0F;
+  --blue:        #60A5FA;
+  --blue-dim:    #0E1E2E;
+
+  /* Category colours — each has a foreground + dim background */
+  --c-lang:      #E8845C;  --c-lang-bg:   #2A1810;
+  --c-work:      #5B9BD5;  --c-work-bg:   #0E1E2E;
+  --c-body:      #7DCE82;  --c-body-bg:   #0E2212;
+  --c-rest:      #C084FC;  --c-rest-bg:   #1A0E28;
+  --c-meal:      #FACC15;  --c-meal-bg:   #241D04;
+  --c-custom1:   #F472B6;  --c-custom1-bg:#250F1A;
+
+  /* Palette for custom category picker (9 swatches) */
+  --swatch-1: #F472B6;
+  --swatch-2: #FB923C;
+  --swatch-3: #FBBF24;
+  --swatch-4: #34D399;
+  --swatch-5: #60A5FA;
+  --swatch-6: #A78BFA;
+  --swatch-7: #F87171;
+  --swatch-8: #2DD4BF;
+  --swatch-9: #94A3B8;
+
+  /* Elevation */
+  --shadow:    0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 8px  rgba(0, 0, 0, 0.3);
+  --shadow-fab: 0 6px 20px rgba(245, 166, 35, 0.3), 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Spacing scale */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+
+  /* Border radius */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r:    16px;
+  --r-lg: 22px;
+  --r-xl: 44px;
+
+  /* Transitions */
+  --t-fast:   0.15s ease;
+  --t-mid:    0.25s ease;
+  --t-slow:   0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --t-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Bottom nav safe-area */
+  --nav-h: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── LIGHT THEME ── */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg:         #F5F2ED;
+  --surface:    #EDE9E2;
+  --card:       #FFFFFF;
+  --card-hover: #F8F5F0;
+  --border:     #E0DAD0;
+  --muted:      #C8C0B4;
+
+  --text:       #1A1A16;
+  --subtext:    #7A7870;
+  --subtext2:   #A8A09A;
+
+  --amber:      #D4860A;
+  --amber-dim:  #FDF0D8;
+  --amber-soft: rgba(212, 134, 10, 0.10);
+  --amber-glow: rgba(212, 134, 10, 0.20);
+
+  --green:      #16A34A;
+  --green-dim:  #DCFCE7;
+  --red:        #DC2626;
+  --red-dim:    #FEE2E2;
+  --blue:       #2563EB;
+  --blue-dim:   #EFF6FF;
+
+  --c-lang:     #C05C30;  --c-lang-bg:   #FEF0E8;
+  --c-work:     #2563EB;  --c-work-bg:   #EFF6FF;
+  --c-body:     #16A34A;  --c-body-bg:   #F0FDF4;
+  --c-rest:     #7C3AED;  --c-rest-bg:   #F5F3FF;
+  --c-meal:     #B45309;  --c-meal-bg:   #FFFBEB;
+  --c-custom1:  #BE185D;  --c-custom1-bg:#FDF2F8;
+
+  --shadow:    0 4px 24px rgba(0, 0, 0, 0.10);
+  --shadow-sm: 0 2px 8px  rgba(0, 0, 0, 0.07);
+  --shadow-fab: 0 6px 20px rgba(212, 134, 10, 0.25), 0 2px 8px rgba(0, 0, 0, 0.1);
+}

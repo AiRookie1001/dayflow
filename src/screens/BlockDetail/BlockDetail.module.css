@@ -1,0 +1,197 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 52px 20px 12px;
+  flex-shrink: 0;
+}
+
+.backBtn {
+  width: 36px; height: 36px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: border-color 0.2s;
+}
+.backBtn svg { width: 16px; height: 16px; stroke: var(--text); }
+.backBtn:hover { border-color: var(--muted); }
+
+.headerActions { display: flex; gap: 8px; }
+
+.actionBtn {
+  height: 34px; padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; gap: 5px;
+  cursor: pointer; font-size: 12px; font-weight: 600;
+  color: var(--subtext); font-family: var(--font-body);
+  transition: border-color 0.2s, color 0.2s;
+}
+.actionBtn:hover { border-color: var(--muted); color: var(--text); }
+.actionBtnDanger { border-color: var(--red); color: var(--red); background: var(--red-dim); }
+
+.scroll {
+  flex: 1; overflow-y: auto; scrollbar-width: none;
+  padding-bottom: 40px;
+}
+.scroll::-webkit-scrollbar { display: none; }
+
+.info { padding: 8px 20px 0; }
+
+.catBadge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 99px; margin-bottom: 8px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+}
+.catDot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+.title {
+  font-family: var(--font-display); font-size: 22px;
+  font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.2;
+}
+
+.timeMeta {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--subtext); margin-bottom: 8px;
+}
+
+.durChip {
+  font-size: 12px; font-weight: 700; color: var(--amber);
+  background: var(--amber-dim); padding: 3px 10px; border-radius: 99px;
+}
+
+.progressWrap { margin-top: 10px; }
+.progressLabel {
+  display: flex; justify-content: space-between; margin-bottom: 5px;
+  font-size: 11px; color: var(--subtext);
+}
+.progressLabel strong { font-weight: 700; }
+.progressBar { height: 6px; background: var(--muted); border-radius: 99px; overflow: hidden; }
+.progressFill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+
+.sectionHd {
+  font-size: 11px; font-weight: 700; color: var(--subtext);
+  text-transform: uppercase; letter-spacing: 0.6px;
+  padding: 16px 20px 8px;
+}
+
+.noSubs { font-size: 13px; color: var(--subtext2); padding: 0 20px 12px; }
+
+.subCard {
+  margin: 0 20px 8px; padding: 12px 13px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 13px; display: flex; align-items: flex-start; gap: 10px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.subCheck {
+  width: 17px; height: 17px; border-radius: 5px;
+  border: 1.5px solid var(--muted); background: transparent;
+  flex-shrink: 0; margin-top: 1px; cursor: pointer;
+  position: relative; transition: all 0.2s;
+}
+.subCheckDone { background: var(--green); border-color: var(--green); }
+.subCheckDone::after {
+  content: '';
+  position: absolute; width: 9px; height: 5px;
+  border-left: 2px solid #0d0d0b; border-bottom: 2px solid #0d0d0b;
+  transform: rotate(-45deg) translate(3px, 1px);
+}
+[data-theme='light'] .subCheckDone::after { border-color: #fff; }
+
+.subBody { flex: 1; min-width: 0; }
+.subName { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.35; }
+.subNameDone { color: var(--subtext); text-decoration: line-through; }
+.subTime { font-size: 10px; color: var(--subtext); margin-top: 2px; }
+.subLink {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 5px; font-size: 11px; font-weight: 600;
+  color: var(--amber); background: var(--amber-dim);
+  border-radius: 6px; padding: 3px 8px; text-decoration: none;
+}
+.subLink:hover { opacity: 0.8; }
+.subDelete {
+  background: none; border: none; color: var(--subtext2);
+  font-size: 13px; cursor: pointer; padding: 2px; flex-shrink: 0;
+  transition: color 0.15s;
+}
+.subDelete:hover { color: var(--red); }
+
+.addSubCard {
+  margin: 0 20px; padding: 11px 13px;
+  background: transparent; border: 1.5px dashed var(--border);
+  border-radius: 13px; display: flex; align-items: center; gap: 8px;
+  cursor: pointer; font-size: 13px; font-weight: 600;
+  color: var(--subtext); font-family: var(--font-body);
+  width: calc(100% - 40px); transition: border-color 0.2s;
+}
+.addSubCard:hover { border-color: var(--amber); color: var(--amber); }
+.addSubIcon {
+  width: 24px; height: 24px; border-radius: 7px;
+  background: var(--amber-soft); display: flex;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.addSubIcon svg { stroke: var(--amber); }
+
+/* Sub sheet */
+.subSheetBody { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.fieldLabel { font-size: 10px; font-weight: 700; color: var(--subtext); text-transform: uppercase; letter-spacing: 0.5px; }
+.fieldInput {
+  width: 100%; padding: 11px 13px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); color: var(--text);
+  font-size: 14px; font-family: var(--font-body); outline: none;
+  transition: border-color 0.2s;
+}
+.fieldInput:focus { border-color: var(--amber); }
+.fieldInput::placeholder { color: var(--subtext2); }
+.timeRow { display: flex; align-items: center; gap: 8px; }
+.timeSep { color: var(--subtext2); font-size: 14px; flex-shrink: 0; }
+.btnRow { display: flex; gap: 10px; }
+.btnPrimary {
+  flex: 1; padding: 13px; background: var(--amber);
+  border: none; border-radius: var(--r);
+  font-size: 14px; font-weight: 700; color: #0d0d0b;
+  cursor: pointer; font-family: var(--font-body);
+}
+[data-theme='light'] .btnPrimary { color: #fff; }
+.btnGhost {
+  padding: 13px 18px; background: var(--surface);
+  border: 1.5px solid var(--border); border-radius: var(--r);
+  font-size: 14px; font-weight: 600; color: var(--subtext);
+  cursor: pointer; font-family: var(--font-body);
+}
+
+.notFound {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+  color: var(--subtext);
+}
+
+/* ── Duplicate sheet ── */
+.dupPreview {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; margin-bottom: 4px;
+  background: var(--surface); border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+}
+.dupIcon { font-size: 24px; flex-shrink: 0; }
+.dupTitle { font-size: 14px; font-weight: 700; color: var(--text); }
+.dupMeta  { font-size: 11px; color: var(--subtext); margin-top: 2px; }
+.dupInfo  { flex: 1; }
+
+.dupNote {
+  font-size: 12px; color: var(--subtext2); line-height: 1.5;
+  font-style: italic; padding: 0 2px;
+}

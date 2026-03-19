@@ -1,0 +1,27 @@
+/* FAB is absolutely positioned relative to .root (which is position:relative) */
+.fab {
+  position: absolute;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--amber);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: var(--shadow-fab);
+  transition: transform 0.2s var(--t-spring), opacity 0.2s;
+  color: #0d0d0b;
+}
+
+[data-theme='light'] .fab { color: #fff; }
+
+.fab svg { width: 22px; height: 22px; }
+
+.fab:hover  { transform: translateX(-50%) scale(1.07); }
+.fab:active { transform: translateX(-50%) scale(0.94); }

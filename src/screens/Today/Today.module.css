@@ -1,0 +1,137 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── ZONE 1: Fixed header ── */
+.header {
+  flex-shrink: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+/* Compact one-line greeting row */
+.greetRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 10px;
+}
+
+.greeting {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.greeting em { color: var(--amber); font-style: normal; }
+
+.subline {
+  font-size: 12px;
+  color: var(--subtext);
+  margin-top: 2px;
+}
+
+/* Progress */
+.progressWrap { padding: 10px 20px 12px; }
+.progressMeta {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+}
+.progressMeta span { font-size: 11px; color: var(--subtext); font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px; }
+.progressMeta strong { font-size: 12px; color: var(--amber); font-weight: 700; }
+.progressBar { height: 4px; background: var(--muted); border-radius: 99px; overflow: hidden; }
+.progressFill {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--amber), #e8845c);
+  transition: width 0.5s ease;
+}
+
+/* ── ZONE 2: Scrollable timeline ── */
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll::-webkit-scrollbar { display: none; }
+
+.timeline { position: relative; padding: 12px 20px 0; }
+
+/* Remove the absolute line — replaced with border on tLabel */
+.timelineLine { display: none; }
+
+/* Now indicator */
+.nowRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 4px 0;
+  padding-left: 48px;
+  position: relative;
+  z-index: 2;
+}
+.nowDot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--amber); flex-shrink: 0;
+  margin-left: -5px;
+}
+.nowLine { flex: 1; height: 1px; background: var(--amber); opacity: 0.6; }
+.nowTag { font-size: 10px; font-weight: 700; color: var(--amber); letter-spacing: 0.4px; flex-shrink: 0; }
+
+.tRow {
+  display: flex; align-items: flex-start; gap: 0;
+  margin-bottom: 10px; animation: fadeUp 0.35s ease both;
+  position: relative;
+}
+
+/* Time label — right border IS the vertical timeline line */
+.tLabel {
+  width: 48px;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--subtext2);
+  font-weight: 600;
+  text-align: right;
+  padding-top: 14px;
+  padding-right: 10px;
+  letter-spacing: 0.2px;
+  /* The right border creates the vertical timeline line */
+  border-right: 1.5px solid var(--muted);
+  margin-right: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Dot on the line next to each block */
+.tLabel::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 18px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--muted);
+  z-index: 2;
+}
+
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 60px 30px; gap: 10px; text-align: center;
+}
+.empty span { font-size: 40px; }
+.empty p { font-size: 14px; color: var(--subtext); font-weight: 500; }
+.emptyBtn {
+  margin-top: 8px; padding: 10px 22px; border-radius: var(--r);
+  background: var(--amber); border: none; font-size: 13px; font-weight: 700;
+  color: #0d0d0b; cursor: pointer; font-family: var(--font-body);
+}
+[data-theme='light'] .emptyBtn { color: #fff; }
